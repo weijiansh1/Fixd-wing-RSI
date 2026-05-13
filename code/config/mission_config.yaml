@@ -1,0 +1,83 @@
+# 固定翼无人机侦察与打击 - 竞赛配置
+# 基于2026中国大学生飞行器设计创新大赛规则
+
+# === 比赛场地 ===
+field:
+  takeoff_zone_size: [50, 50]        # 起降区尺寸 (m)
+  target_zone_size: [60, 60]         # 目标区尺寸 (m)
+  target_zone_distance: 200          # 目标区距起降区距离 (m)
+  num_wells: 4                       # 每区天井数量
+  well_spacing_min: 20               # 天井最小间距 (m)
+  well_height: 0.4                   # 天井高度 (mm)
+  precision_strike_radius: 4         # 精确打击区半径 (m)
+  effective_strike_radius: 6         # 有效打击区半径 (m)
+
+# === 靶标配置 ===
+targets:
+  picture:
+    types:                           # 12种图片靶标
+      - name: 机枪兵
+        value: 1
+      - name: 火箭兵
+        value: 2
+      - name: 多旋翼
+        value: 3
+      - name: 固定翼
+        value: 4
+      - name: 卡车
+        value: 5
+      - name: 防空炮
+        value: 6
+      - name: 坦克
+        value: 7
+      - name: 直升机
+        value: 8
+      - name: 战斗机
+        value: 9
+      - name: 运输机
+        value: 10
+      - name: 侦察机
+        value: 11
+      - name: 轰炸机
+        value: 12
+  number:
+    digit_range: [0, 9]              # 数字范围
+    num_digits_per_target: 2         # 每个靶标数字位数
+    num_targets_per_well: 2          # 每个天井数字靶标数量
+
+# === 飞行器参数 ===
+aircraft:
+  max_motors: 2                      # 最大电机数
+  box_dim_sum_max: 1600              # 任务箱长宽高之和上限 (mm)
+  simulation:
+    cruise_speed: 15                 # 巡航速度 (m/s)
+    max_altitude: 150                # 最大飞行高度 (m)
+    recon_altitude: 80               # 侦察高度 (m)
+    turn_radius: 30                  # 转弯半径 (m)
+
+# === 任务参数 ===
+mission:
+  round_time: 480                    # 每轮时间 (秒) = 8分钟
+  max_flight_time: 180               # T3太阳能项目用，这里保留
+  rounds: 2                          # 比赛轮数
+
+# === 评分标准 ===
+scoring:
+  takeoff:
+    manual: 100
+    auto: 300
+  reconnaissance:
+    correct: 200
+    wrong: -100
+    unfilled: 0
+  airdrop:
+    precision: 500                   # 精确打击区 (r=4m)
+    effective: 300                   # 有效打击区 (r=6m)
+    zone_only: 50                    # 目标区内
+    miss: 0                          # 目标区外
+  landing:
+    manual: 100
+    auto: 300
+  time:
+    weight: 200                      # 时间分权重
+    formula: "200 * (480 - T) / 480" # T为任务用时(秒)

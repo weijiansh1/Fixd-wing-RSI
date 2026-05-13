@@ -1,0 +1,26 @@
+# 固定翼无人机侦察与打击 - 依赖库
+# 安装: pip install -r requirements.txt
+
+# === 核心 ===
+numpy>=1.24.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# === 仿真 ===
+pygame>=2.5.0
+
+# === 计算机视觉 / 深度学习 ===
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0  # YOLOv8
+easyocr>=1.7.0       # 数字OCR
+
+# === 飞控通信 ===
+pyserial>=3.5
+pymavlink>=2.4.0     # MAVLink协议
+
+# === 工具 ===
+pyyaml>=6.0
+matplotlib>=3.7.0
+scipy>=1.10.0
+pillow>=9.5.0
