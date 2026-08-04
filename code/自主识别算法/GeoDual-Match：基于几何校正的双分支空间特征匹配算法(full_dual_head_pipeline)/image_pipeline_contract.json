@@ -1,0 +1,71 @@
+{
+  "contract": "flight-image-directory-dual-head-v1",
+  "package_version": "2026.08.03-full-dual-head.3",
+  "learning_at_runtime": false,
+  "input": {
+    "directory": "Image",
+    "scan_scope": "top-level files only",
+    "extensions": [".jpg", ".jpeg", ".png"],
+    "filename_regex": "^(?:0[0-9]|[1-9][0-9]+)\\.(?:jpg|jpeg|png)$",
+    "image_id_semantics": "non-negative integer flight capture second, minimum width 2",
+    "duplicate_second_policy": "reject",
+    "overwrite_policy": "reject by default"
+  },
+  "selection": {
+    "default_file": "selected_images.txt",
+    "line_format": "one numeric ID or filename per line; blank lines and leading # comments ignored",
+    "cli_override": "run_image_pipeline.py --select ID [ID ...]",
+    "empty_selection_policy": "reject",
+    "missing_id_policy": "reject before model loading"
+  },
+  "fixed_pipeline": {
+    "branch": "auto",
+    "detector_confidence": 0.15,
+    "detector_imgsz": 416,
+    "roi_scale": 1.6,
+    "canonical_size": 256,
+    "context_scale": 1.25,
+    "cleanup_edge_margin_ratio": 0.04,
+    "cleanup_elongation_ratio": 5.0,
+    "digit_selector_threshold": 0.5,
+    "target_selector_threshold": 0.4,
+    "target_decision": "global argmax across 48 independent class-orientation codes"
+  },
+  "output": {
+    "root": "Output/run_<UTC timestamp>",
+    "overwrite_policy": "reject",
+    "summary_json": "results.json",
+    "summary_csv": "results.csv",
+    "sample_evidence": "samples/<image_id>/",
+    "record_fields": [
+      "sequence",
+      "image_id",
+      "capture_second",
+      "file",
+      "status",
+      "branch",
+      "accepted",
+      "prediction",
+      "class_prediction",
+      "orientation_deg",
+      "digit_selector_probability",
+      "target_selector_probability",
+      "digit_candidate",
+      "target_candidate",
+      "evidence_dir",
+      "error_type",
+      "error"
+    ],
+    "per_image_failure_policy": "record error and continue unless fail_fast is requested",
+    "cli_exit_code": "0 when all selected images succeed; 2 otherwise"
+  },
+  "python_api": {
+    "class": "full_dual_head_pipeline.FlightImagePipeline",
+    "methods": {
+      "store_frame": "store OpenCV uint8 BGR frame under Image/<capture_second>.jpg",
+      "import_image": "decode and register an existing image under the same naming contract",
+      "list_images": "list canonical Image files without loading model weights",
+      "run": "run one model instance across the selected images and write one batch result"
+    }
+  }
+}

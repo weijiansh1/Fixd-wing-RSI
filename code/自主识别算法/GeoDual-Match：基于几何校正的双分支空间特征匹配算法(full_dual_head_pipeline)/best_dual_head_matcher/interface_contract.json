@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "package_version": "2026.08.03-handoff.1",
+  "status": "frozen_inference",
+  "entrypoint": {
+    "module": "handoff_api",
+    "loader": "load_matcher",
+    "mapping_method": "HandoffMatcher.predict_preprocessed",
+    "array_method": "HandoffMatcher.predict_masks",
+    "file_method": "HandoffMatcher.predict_files",
+    "directory_method": "HandoffMatcher.predict_directory"
+  },
+  "dependencies": {
+    "python": ">=3.10",
+    "numpy": ">=1.24,<3",
+    "opencv": ">=4.8,<6",
+    "online_learning": false,
+    "network_required": false,
+    "source_template_png_required": false
+  },
+  "input": {
+    "same_rectified_sample_required": true,
+    "coordinate_frame": "rectified marker content area after ROI detection and homography",
+    "polarity": "white foreground ink (255 or true), black background (0 or false)",
+    "accepted_numeric_ranges": [
+      "boolean",
+      "0..1",
+      "0..255"
+    ],
+    "threshold_rule": "maximum <= 1 uses threshold 0.5; otherwise threshold 128",
+    "masks": {
+      "full_mask": {
+        "shape_hw": [256, 256],
+        "dimensions": 2,
+        "role": "complete cleaned content mask used by the target head and selectors",
+        "archived_stage": [
+          "08_opened_strip_clean.png",
+          "12_target_256x256.png"
+        ]
+      },
+      "left_digit_mask": {
+        "shape_hw": [256, 128],
+        "dimensions": 2,
+        "role": "upstream-produced left glyph slot used by the left digit head and selectors",
+        "archived_stage": [
+          "10_left_digit_128x256.png"
+        ]
+      },
+      "right_digit_mask": {
+        "shape_hw": [256, 128],
+        "dimensions": 2,
+        "role": "upstream-produced right glyph slot used by the right digit head and selectors",
+        "archived_stage": [
+          "11_right_digit_128x256.png"
+        ]
+      }
+    },
+    "required_mapping_keys": [
+      "full_mask",
+      "left_digit_mask",
+      "right_digit_mask"
+    ],
+    "optional_mapping_keys": [
+      "sample_id",
+      "stem",
+      "source"
+    ],
+    "forbidden_shortcuts": [
+      "do not pass a raw BGR or RGB frame",
+      "do not resize an invalid input silently",
+      "do not derive left/right with full_mask[:, :128] and full_mask[:, 128:]",
+      "do not use masks from different samples",
+      "do not invert white-foreground masks",
+      "do not omit target-sample left/right masks in auto mode"
+    ]
+  },
+  "routing": {
+    "default": "auto",
+    "digit_selector_threshold": 0.5,
+    "target_selector_threshold": 0.4,
+    "policy": [
+      "if target selector accepts, return target",
+      "else if digit selector accepts, return digit",
+      "else return ambiguous"
+    ],
+    "forced_modes": [
+      "digit",
+      "target"
+    ],
+    "forced_mode_note": "forced mode returns that candidate even when its selector rejects; use only when external mission context guarantees the branch"
+  },
+  "output": {
+    "json_compatible": true,
+    "always_present": [
+      "id",
+      "stem",
+      "file",
+      "route_mode",
+      "branch",
+      "accepted",
+      "selector",
+      "prediction",
+      "probability",
+      "class_prediction",
+      "orientation_deg",
+      "candidates",
+      "selector_features"
+    ],
+    "branch_values": [
+      "digit",
+      "target",
+      "ambiguous"
+    ],
+    "accepted_semantics": "in auto mode accepted is true exactly when branch is digit or target; forced digit/target modes return accepted=true by construction, so inspect selector.digit_accepted or selector.target_accepted when selector validity is required",
+    "consumer_rule": "consume prediction only when accepted is true; in normal mixed traffic use auto and preserve ambiguous instead of selecting a candidate manually",
+    "reproducibility_rule": "branch, accepted, prediction, class_prediction and orientation_deg must match exactly; diagnostic floating-point values must be compared numerically with atol=1e-6 and rtol=1e-5, not by byte-comparing JSON",
+    "ambiguous_semantics": "accepted is false and selected prediction/class/orientation are null; both candidates remain available for diagnostics",
+    "digit_prediction": "two ASCII digits, left then right",
+    "target_prediction": "one of 48 independent labels such as 07-坦克_rot090",
+    "orientation_semantics": "runtime template-code orientation 0/90/180/270; map to an external coordinate convention outside the matcher only after a labelled convention test",
+    "probability_semantics": "uncalibrated ranking confidence, not empirical correctness probability"
+  },
+  "frozen_method": {
+    "decision_space": "48 independent target codes; global argmax; no four-direction class aggregation",
+    "digit_template_angles_deg": [-8, -4, 0, 4, 8],
+    "digit_classifier_weight": 0.7,
+    "digit_row_profile_weight": 0.5,
+    "target_tilts_deg": [-8, 0, 8],
+    "target_shape_weight": 0.5,
+    "target_temperature": 0.05,
+    "label_specific_score_adjustments": false,
+    "online_updates": false
+  },
+  "error_contract": {
+    "invalid_shape": "ValueError",
+    "invalid_dimensions": "ValueError",
+    "non_numeric_input": "TypeError",
+    "nan_or_infinity": "ValueError",
+    "likely_inverted_mask": "ValueError",
+    "missing_file_or_model": "RuntimeError"
+  }
+}

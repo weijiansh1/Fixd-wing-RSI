@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "package_version": "2026.08.03-handoff.1",
+  "generated_on": "2026-08-03",
+  "manifest_self_excluded": true,
+  "source_images_included": false,
+  "online_learning": false,
+  "frozen_core_sha256": {
+    "matcher_api.py": "16029049cbf86a9c5487322ed9710aaa23edfbb8debe7a5c09b88ede683b0375",
+    "spatial_match_probabilities.py": "4f7bf82a77cf99cee618aa360ca541e08a934d44f4c8b89148ae2e5c186b4b43",
+    "spatial_features.py": "94efcb9bcc085970a90c72b0d22ac4fd31d681dc1a3de5f8288df92f1928febf",
+    "build_template_embeddings.py": "1fa69a9090471ab9625e64048c608a50e7be1b4636bb3ea8146c7131301e52fc",
+    "template_embeddings.npz": "cac53e422a24289b31b633e18a1c3e3599f31da613a8f36aad4ad83a6101065d",
+    "digit_classifier.npz": "8d8f8931c858baec9134fa42e2d34896ff81b422c961e45ff53b36417b045fa9",
+    "head_selectors.npz": "ee117517ca53519c8eafb8e1aaa39c5d9809448ea70601a4eb831a41e8cc84fc"
+  },
+  "files": [
+    {
+      "name": "HANDOFF.md",
+      "bytes": 7295,
+      "sha256": "166844fa943dbb00cea2bd5f3f474b11bd1abb85d20b4c6a89d177af68500319",
+      "role": "primary integration handoff"
+    },
+    {
+      "name": "README.md",
+      "bytes": 14361,
+      "sha256": "68e55f39b35a50dd67c232b7c24f7d9d81628a0b8d8f977fc041141dff6d121e",
+      "role": "method and runtime documentation"
+    },
+    {
+      "name": "build_template_embeddings.py",
+      "bytes": 4111,
+      "sha256": "1fa69a9090471ab9625e64048c608a50e7be1b4636bb3ea8146c7131301e52fc",
+      "role": "offline reproducibility utility"
+    },
+    {
+      "name": "digit_classifier.npz",
+      "bytes": 131219,
+      "sha256": "8d8f8931c858baec9134fa42e2d34896ff81b422c961e45ff53b36417b045fa9",
+      "role": "frozen digit model"
+    },
+    {
+      "name": "handoff_api.py",
+      "bytes": 3913,
+      "sha256": "bebfd041bc7ef870b8fc6c2379f7dab40337cea625f60e01c4fcdadb89cc8fdb",
+      "role": "stable preprocessing adapter"
+    },
+    {
+      "name": "head_selectors.npz",
+      "bytes": 11417,
+      "sha256": "ee117517ca53519c8eafb8e1aaa39c5d9809448ea70601a4eb831a41e8cc84fc",
+      "role": "frozen routing models"
+    },
+    {
+      "name": "interface_contract.json",
+      "bytes": 5253,
+      "sha256": "57bcde632d289e5f67cc0e4fba35b9d247a07e9fd92502ff2e326928df20616f",
+      "role": "machine-readable interface contract"
+    },
+    {
+      "name": "matcher_api.py",
+      "bytes": 332,
+      "sha256": "16029049cbf86a9c5487322ed9710aaa23edfbb8debe7a5c09b88ede683b0375",
+      "role": "frozen low-level public API"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 46,
+      "sha256": "6c80246ed80d207ba098d8079ff8e25fd07f9bca0d7047b38508d729e300898a",
+      "role": "runtime dependency bounds"
+    },
+    {
+      "name": "spatial_features.py",
+      "bytes": 8735,
+      "sha256": "94efcb9bcc085970a90c72b0d22ac4fd31d681dc1a3de5f8288df92f1928febf",
+      "role": "frozen feature implementation"
+    },
+    {
+      "name": "spatial_match_probabilities.py",
+      "bytes": 63780,
+      "sha256": "4f7bf82a77cf99cee618aa360ca541e08a934d44f4c8b89148ae2e5c186b4b43",
+      "role": "frozen inference implementation and CLI"
+    },
+    {
+      "name": "template_embeddings.npz",
+      "bytes": 458905,
+      "sha256": "cac53e422a24289b31b633e18a1c3e3599f31da613a8f36aad4ad83a6101065d",
+      "role": "frozen 58-template numeric bank"
+    },
+    {
+      "name": "verify_package.py",
+      "bytes": 4087,
+      "sha256": "dba9b19fb68652303d440c24b396e132d9fb9357d464ce154a3a67d4197279c3",
+      "role": "integrity and runtime self-check"
+    }
+  ]
+}
