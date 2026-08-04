@@ -1,0 +1,102 @@
+{
+  "model_version": "inverse_horizontal_airspeed_tension_time_v4",
+  "deployment_law": "t_taut = tension_distance / norm(v_release_xy - wind_xy) + tension_bias",
+  "input_workbook": "1000次随机仿真结果.xlsx",
+  "wind_source": "background",
+  "sample_count": 1000,
+  "declared_input_envelope": {
+    "release_height_m": {
+      "min": 25.0,
+      "max": 35.0
+    },
+    "horizontal_ground_speed_mps": {
+      "min": 12.0,
+      "max": 15.0
+    },
+    "horizontal_wind_speed_mps": {
+      "min": 0.0,
+      "max": 4.0
+    }
+  },
+  "input_envelope": {
+    "release_height_m": {
+      "min": 25.0070873652376,
+      "max": 34.982443247315
+    },
+    "horizontal_ground_speed_mps": {
+      "min": 12.0012669145812,
+      "max": 14.9970361293779
+    },
+    "horizontal_wind_speed_mps": {
+      "min": 0.00460038084168168,
+      "max": 3.99944663093701
+    }
+  },
+  "parameters": {
+    "mass_kg": 0.398,
+    "cx0_kg_m": 0.34792197956908666,
+    "cx1_kg_s_m2": 0.0,
+    "cz_kg_m": 0.09867935517735957,
+    "ribbon_tension_time_s": 0.5,
+    "ribbon_transition_duration_s": 0.01,
+    "ribbon_deployment_efficiency": null,
+    "ribbon_length_m": 1.0,
+    "ribbon_exposure_threshold_lengths": null,
+    "ribbon_exposure_transition_lengths": null,
+    "ribbon_tension_distance_m": 0.28854517641093974,
+    "ribbon_tension_bias_s": 1.8168423893990508,
+    "horizontal_baseline_drag_fraction": 0.15,
+    "vertical_baseline_drag_fraction": 0.05,
+    "landing_bias_x_m": -0.49999999999886263,
+    "landing_bias_y_m": -0.05111950107829801,
+    "time_measurement_bias_s": 0.0
+  },
+  "residual_mean": {
+    "landing_x_m": 0.02124821229754478,
+    "landing_y_m": 0.0023044469029340083,
+    "flight_time_s": -0.018699426121093606,
+    "impact_speed_mps": 0.0865117443707568
+  },
+  "residual_std": {
+    "landing_x_m": 0.8806871980319243,
+    "landing_y_m": 0.5314192549615193,
+    "flight_time_s": 0.20048701097033636,
+    "impact_speed_mps": 0.3714142172447001
+  },
+  "residual_covariance_order": [
+    "landing_x_m",
+    "landing_y_m",
+    "flight_time_s",
+    "impact_speed_mps"
+  ],
+  "residual_covariance": [
+    [
+      0.7756102498173039,
+      -0.021425621154575338,
+      0.00498293740191073,
+      0.02769314960744226
+    ],
+    [
+      -0.021425621154575338,
+      0.28240673358383794,
+      -4.9676365756266e-05,
+      0.0046895548524030425
+    ],
+    [
+      0.00498293740191073,
+      -4.9676365756266e-05,
+      0.04019535060780177,
+      -0.0230643856692027
+    ],
+    [
+      0.02769314960744226,
+      0.0046895548524030425,
+      -0.0230643856692027,
+      0.13794882981147516
+    ]
+  ],
+  "optimizer_cost": 1994.7839318174617,
+  "optimizer_nfev": 9,
+  "optimizer_status": 2,
+  "optimizer_message": "`ftol` termination condition is satisfied."
+}

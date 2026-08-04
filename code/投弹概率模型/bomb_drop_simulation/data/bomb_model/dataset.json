@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "dataset_id": "mujoco_random_drops_1000",
+  "original_filename": "1000次随机仿真结果.xlsx",
+  "path": "data/bomb_model/raw/mujoco_random_drops_1000.xlsx",
+  "sha256": "f83058abb4f947d8ae790d29a811fe90f738f0eb2335dd00b655ddd5b3e1ba2e",
+  "size_bytes": 942835,
+  "format": "xlsx",
+  "workbook": {
+    "sheets": {
+      "Runs": {
+        "rows_including_header": 1001,
+        "columns": 46
+      },
+      "Summary": {
+        "rows": 33,
+        "columns": 4
+      },
+      "Parameters": {
+        "rows": 65,
+        "columns": 4
+      },
+      "LandingRegion": {
+        "rows_including_header": 561,
+        "columns": 4
+      }
+    },
+    "landed_runs": 1000
+  },
+  "coordinate_convention": "ENU position and velocity; wind is the toward vector",
+  "production_wind_source": "background",
+  "declared_input_envelope": {
+    "release_height_m": {
+      "min": 25.0,
+      "max": 35.0
+    },
+    "horizontal_ground_speed_mps": {
+      "min": 12.0,
+      "max": 15.0
+    },
+    "horizontal_wind_speed_mps": {
+      "min": 0.0,
+      "max": 4.0
+    }
+  },
+  "input_envelope": {
+    "release_height_m": {
+      "min": 25.0070873652376,
+      "max": 34.982443247315
+    },
+    "horizontal_ground_speed_mps": {
+      "min": 12.0012669145812,
+      "max": 14.9970361293779
+    },
+    "horizontal_wind_speed_mps": {
+      "min": 0.00460038084168168,
+      "max": 3.99944663093701
+    }
+  }
+}

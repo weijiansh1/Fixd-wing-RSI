@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-planning"
+version = "1.0.0"
+description = "Wind-aligned dynamic Dubins planning, PN terminal guidance and strike mission execution"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# The calibrated lead provider. Optional by design: this package runs, tests and
+# ships without it, using the built-in uncalibrated VacuumLeadProvider.
+bomb = ["bomb-drop-simulation>=1.0"]
+
+[project.scripts]
+trajectory-planning-sim = "trajectory_planning.simulation:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trajectory_planning*"]
+
+[tool.setuptools.package-data]
+trajectory_planning = ["py.typed"]
