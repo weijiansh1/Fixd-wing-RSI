@@ -1,0 +1,385 @@
+{
+  "schema_version": "2026.08.03-full-dual-head.2",
+  "source": "C:\\Users\\24307\\Desktop\\CUADC\\自主识别算法\\dataset\\p图合集\\PingDi_BLUE_110(1).jpg",
+  "detection": {
+    "box_xyxy": [
+      756.6858520507812,
+      102.0097427368164,
+      818.130126953125,
+      197.42967224121094
+    ],
+    "confidence": 0.8855803608894348,
+    "class_id": 0,
+    "class_name": "Blue_Target",
+    "selected_index": 0,
+    "candidate_count": 1
+  },
+  "geometry": {
+    "points_xy": [
+      [
+        794.4784545898438,
+        114.685791015625
+      ],
+      [
+        807.8729248046875,
+        156.1932373046875
+      ],
+      [
+        806.468994140625,
+        179.5249481201172
+      ],
+      [
+        775.46923828125,
+        179.7691650390625
+      ],
+      [
+        775.4676513671875,
+        156.23008728027344
+      ]
+    ],
+    "point_order": [
+      "apex",
+      "panel_tr",
+      "panel_br",
+      "panel_bl",
+      "panel_tl"
+    ],
+    "confidence": 0.8800676465034485,
+    "point_confidences": [
+      0.8886517882347107,
+      0.8839293718338013,
+      0.8437085747718811,
+      0.8696029782295227,
+      0.9144455790519714
+    ],
+    "inner_confidences": [
+      0.8839293718338013,
+      0.8437085747718811,
+      0.8696029782295227,
+      0.9144455790519714
+    ],
+    "roi_scale": 1.6,
+    "roi_size": 256,
+    "geometry_ok": true
+  },
+  "preprocess": {
+    "otsu_threshold": 142,
+    "cleanup_method": "opened_safe_edge_elongated_v1",
+    "cleanup_edge_margin_ratio": 0.04,
+    "cleanup_elongation_ratio": 5.0,
+    "removed_strip_components": [
+      3,
+      5
+    ],
+    "safe_box": [
+      0,
+      28,
+      256,
+      256
+    ],
+    "split": 108,
+    "removed_middle": []
+  },
+  "match": {
+    "id": "PingDi_BLUE_110(1)",
+    "stem": "PingDi_BLUE_110(1)",
+    "file": "C:\\Users\\24307\\Desktop\\CUADC\\自主识别算法\\dataset\\p图合集\\PingDi_BLUE_110(1).jpg",
+    "route_mode": "auto",
+    "branch": "digit",
+    "accepted": true,
+    "selector": {
+      "automatic_branch": "digit",
+      "state": "digit_only",
+      "digit_probability": 0.8108196857751584,
+      "target_probability": 0.002389129133365328,
+      "digit_accepted": true,
+      "target_accepted": false
+    },
+    "prediction": "22",
+    "probability": 0.6784297386717354,
+    "class_prediction": "22",
+    "orientation_deg": null,
+    "candidates": {
+      "digit": {
+        "branch": "digit",
+        "prediction": "22",
+        "probability": 0.6784297386717354,
+        "left": {
+          "prediction": "2",
+          "probability": 0.8780245882179392,
+          "component_predictions": {
+            "trained_hog": "2",
+            "template_hog": "2",
+            "row_profile": "2"
+          },
+          "topology": {
+            "applied": true,
+            "query_hole_count": 0,
+            "candidate_hole_distances": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0,
+              "5": 0.0,
+              "6": 1.0,
+              "7": 0.0,
+              "8": 2.0,
+              "9": 1.0
+            },
+            "weight": 0.7,
+            "minimum_area_ratio": 0.002
+          },
+          "probabilities": {
+            "0": 0.0008594557659134521,
+            "1": 0.07280288469155538,
+            "2": 0.8780245882179392,
+            "3": 0.04427353447643021,
+            "4": 7.652487570198083e-10,
+            "5": 0.0033420076014588607,
+            "6": 1.7168303576671666e-05,
+            "7": 0.00017507902468852902,
+            "8": 0.0005012484203779956,
+            "9": 4.032732810810947e-06
+          },
+          "top5": [
+            {
+              "label": "2",
+              "probability": 0.87802459
+            },
+            {
+              "label": "1",
+              "probability": 0.07280288
+            },
+            {
+              "label": "3",
+              "probability": 0.04427353
+            },
+            {
+              "label": "5",
+              "probability": 0.00334201
+            },
+            {
+              "label": "0",
+              "probability": 0.00085946
+            }
+          ]
+        },
+        "right": {
+          "prediction": "2",
+          "probability": 0.7726773803096944,
+          "component_predictions": {
+            "trained_hog": "2",
+            "template_hog": "1",
+            "row_profile": "2"
+          },
+          "topology": {
+            "applied": true,
+            "query_hole_count": 0,
+            "candidate_hole_distances": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0,
+              "5": 0.0,
+              "6": 1.0,
+              "7": 0.0,
+              "8": 2.0,
+              "9": 1.0
+            },
+            "weight": 0.7,
+            "minimum_area_ratio": 0.002
+          },
+          "probabilities": {
+            "0": 0.002556716288833623,
+            "1": 0.12670725405271205,
+            "2": 0.7726773803096944,
+            "3": 0.08268207762881791,
+            "4": 6.7815398586940956e-09,
+            "5": 0.012852259683866416,
+            "6": 0.00010481264312719732,
+            "7": 0.0003496086758017104,
+            "8": 0.001968782281445052,
+            "9": 0.0001011016541618169
+          },
+          "top5": [
+            {
+              "label": "2",
+              "probability": 0.77267738
+            },
+            {
+              "label": "1",
+              "probability": 0.12670725
+            },
+            {
+              "label": "3",
+              "probability": 0.08268208
+            },
+            {
+              "label": "5",
+              "probability": 0.01285226
+            },
+            {
+              "label": "0",
+              "probability": 0.00255672
+            }
+          ]
+        },
+        "top5": [
+          {
+            "label": "22",
+            "probability": 0.67842974
+          },
+          {
+            "label": "21",
+            "probability": 0.11125208
+          },
+          {
+            "label": "23",
+            "probability": 0.0725969
+          },
+          {
+            "label": "12",
+            "probability": 0.05625314
+          },
+          {
+            "label": "32",
+            "probability": 0.03420916
+          }
+        ]
+      },
+      "target": {
+        "prediction": "01-机枪兵_rot270",
+        "probability": 0.13756213420333194,
+        "distance": 0.6115580201148987,
+        "distance_margin": 0.0056740641593933105,
+        "hog_distance": 0.5725256204605103,
+        "shape_distance": 0.03903239965438843,
+        "class_prediction": "01-机枪兵",
+        "orientation_deg": 270,
+        "probabilities": {
+          "01-机枪兵_rot000": 0.06241362965857844,
+          "01-机枪兵_rot090": 0.12280459295957835,
+          "01-机枪兵_rot180": 0.049687184040719895,
+          "01-机枪兵_rot270": 0.13756213420333194,
+          "02-火箭兵_rot000": 0.02410348544327433,
+          "02-火箭兵_rot090": 0.011870234085780309,
+          "02-火箭兵_rot180": 0.019020070209502325,
+          "02-火箭兵_rot270": 0.039534886566662354,
+          "03-多旋翼_rot000": 0.05078460857495476,
+          "03-多旋翼_rot090": 0.06566160663632302,
+          "03-多旋翼_rot180": 0.029033816264070356,
+          "03-多旋翼_rot270": 0.07585324877872822,
+          "04-固定翼_rot000": 0.0029901324940882364,
+          "04-固定翼_rot090": 0.01681286098220347,
+          "04-固定翼_rot180": 0.003145662633475246,
+          "04-固定翼_rot270": 0.02418750490072127,
+          "05-卡车_rot000": 0.0004634437362565235,
+          "05-卡车_rot090": 6.212806608397023e-05,
+          "05-卡车_rot180": 0.00042615256318817,
+          "05-卡车_rot270": 6.863626503962504e-05,
+          "06-防空炮_rot000": 0.007010115483086103,
+          "06-防空炮_rot090": 0.013465921033057044,
+          "06-防空炮_rot180": 0.00528165378131537,
+          "06-防空炮_rot270": 0.011010688817677874,
+          "07-坦克_rot000": 0.0009960133612025516,
+          "07-坦克_rot090": 0.00025669375247859566,
+          "07-坦克_rot180": 0.0005184602257036169,
+          "07-坦克_rot270": 0.00021315046406123283,
+          "08-直升机_rot000": 0.019487888654137545,
+          "08-直升机_rot090": 0.005771205062449666,
+          "08-直升机_rot180": 0.006250278124033669,
+          "08-直升机_rot270": 0.013448819798939356,
+          "09-战斗机_rot000": 0.029880893947181738,
+          "09-战斗机_rot090": 0.009371408130636756,
+          "09-战斗机_rot180": 0.011941909243711102,
+          "09-战斗机_rot270": 0.009053421383039396,
+          "10-运输机_rot000": 0.051802113300626756,
+          "10-运输机_rot090": 0.0114507789439298,
+          "10-运输机_rot180": 0.026188650234907705,
+          "10-运输机_rot270": 0.0202041125354293,
+          "11-侦察机_rot000": 0.0023969825913705417,
+          "11-侦察机_rot090": 0.0010012621267632192,
+          "11-侦察机_rot180": 0.001384088923231053,
+          "11-侦察机_rot270": 0.0008245903075539161,
+          "12-轰炸机_rot000": 0.00035695278981657115,
+          "12-轰炸机_rot090": 0.0020562372688409177,
+          "12-轰炸机_rot180": 0.00033367717681040215,
+          "12-轰炸机_rot270": 0.0015560134754474227
+        },
+        "top5": [
+          {
+            "label": "01-机枪兵_rot270",
+            "probability": 0.13756213
+          },
+          {
+            "label": "01-机枪兵_rot090",
+            "probability": 0.12280459
+          },
+          {
+            "label": "03-多旋翼_rot270",
+            "probability": 0.07585325
+          },
+          {
+            "label": "03-多旋翼_rot090",
+            "probability": 0.06566161
+          },
+          {
+            "label": "01-机枪兵_rot000",
+            "probability": 0.06241363
+          }
+        ],
+        "branch": "target"
+      }
+    },
+    "selector_features": {
+      "left_ink_fraction": 0.170928955078125,
+      "left_bbox_width_ratio": 0.84375,
+      "left_bbox_height_ratio": 0.7578125,
+      "left_bbox_fill": 0.26732531500572737,
+      "left_centroid_x": 0.6548858462774505,
+      "left_centroid_y": 0.4884563024459918,
+      "left_component_count": 1.0,
+      "left_hole_count": 0.0,
+      "left_aspect_ratio": 0.5567010309278351,
+      "right_ink_fraction": 0.275848388671875,
+      "right_bbox_width_ratio": 0.6015625,
+      "right_bbox_height_ratio": 0.8515625,
+      "right_bbox_fill": 0.538484451328488,
+      "right_centroid_x": 0.49609245353468306,
+      "right_centroid_y": 0.527708921064277,
+      "right_component_count": 1.0,
+      "right_hole_count": 0.0,
+      "right_aspect_ratio": 0.3532110091743119,
+      "full_ink_fraction": 0.11676025390625,
+      "full_bbox_width_ratio": 0.7578125,
+      "full_bbox_height_ratio": 0.625,
+      "full_bbox_fill": 0.24652061855670104,
+      "full_centroid_x": 0.4867063962036069,
+      "full_centroid_y": 0.5387327251045478,
+      "full_component_count": 2.0,
+      "full_hole_count": 0.0,
+      "full_aspect_ratio": 1.2125,
+      "pair_area_log_ratio": 0.4786033955885787,
+      "pair_centroid_y_gap": 0.03925261861828522,
+      "pair_height_gap": 0.09375,
+      "pair_aspect_gap": 0.20349002175352315,
+      "pair_row_correlation": 0.9653840065002441,
+      "digit_left_top": 0.8780245882179392,
+      "digit_left_margin": 0.8052217035263838,
+      "digit_left_entropy": 0.4736566162053704,
+      "digit_right_top": 0.7726773803096944,
+      "digit_right_margin": 0.6459701262569824,
+      "digit_right_entropy": 0.7552981613718185,
+      "digit_joint_top": 0.6784297386717354,
+      "target_code_top": 0.13756213420333194,
+      "target_code_margin": 0.014757541243753586,
+      "target_code_entropy": 3.097636880516581,
+      "target_code_distance": 0.6115580201148987,
+      "target_code_distance_margin": 0.0056740641593933105,
+      "target_code_hog_distance": 0.5725256204605103,
+      "target_code_shape_distance": 0.03903239965438843
+    }
+  }
+}

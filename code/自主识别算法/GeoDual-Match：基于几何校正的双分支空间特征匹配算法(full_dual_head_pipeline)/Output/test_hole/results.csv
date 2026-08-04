@@ -1,0 +1,3 @@
+﻿sequence,image_id,capture_second,file,status,branch,accepted,prediction,class_prediction,orientation_deg,digit_selector_probability,target_selector_probability,digit_candidate,target_candidate,evidence_dir,error_type,error
+1,01,1,01.jpg,ok,digit,True,49,49,,0.6036001442375212,0.015195982200943734,49,03-多旋翼_rot090,samples\01,,
+2,02,2,02.jpg,ok,target,True,01-机枪兵_rot000,01-机枪兵,0,0.2187111752001196,0.9077972370672691,44,01-机枪兵_rot000,samples\02,,

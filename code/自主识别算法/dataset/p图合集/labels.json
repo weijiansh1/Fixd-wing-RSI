@@ -1,0 +1,1084 @@
+{
+ "note": "labels read by eye from the rectified content rectangles; not official ground truth. five target icons were upgraded from uncertain to certain on a second review against the template sheet; six more panels were recovered by the learned-corner fallback and read the same way, four of them confidently",
+ "counts": {
+  "certain_digit": 54,
+  "certain_target": 35,
+  "uncertain": 5,
+  "unknown": 1,
+  "invalid_crop": 12,
+  "exported": 107,
+  "frames": 113
+ },
+ "samples": [
+  {
+   "index": 0,
+   "stem": "PaoDao_RED_0(1)",
+   "content_file": "content/000.png",
+   "group": "digit",
+   "label": "17",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 1,
+   "stem": "PaoDao_RED_112(1)",
+   "content_file": "content/001.png",
+   "group": "digit",
+   "label": "61",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 2,
+   "stem": "PaoDao_RED_1523(1)",
+   "content_file": "content/002.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "direct_white_quad_fallback"
+  },
+  {
+   "index": 3,
+   "stem": "PaoDao_RED_1656(1)",
+   "content_file": "content/003.png",
+   "group": "target",
+   "label": "03-多旋翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 4,
+   "stem": "PaoDao_RED_1659(1)",
+   "content_file": "content/004.png",
+   "group": "digit",
+   "label": "72",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 5,
+   "stem": "PaoDao_RED_1663(1)",
+   "content_file": "content/005.png",
+   "group": "digit",
+   "label": "32",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 6,
+   "stem": "PaoDao_RED_1669(1)",
+   "content_file": "content/006.png",
+   "group": "digit",
+   "label": "83",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 7,
+   "stem": "PaoDao_RED_1689(1)",
+   "content_file": "content/007.png",
+   "group": "digit",
+   "label": "68",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 8,
+   "stem": "PaoDao_RED_1712(1)",
+   "content_file": "content/008.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 9,
+   "stem": "PaoDao_RED_1722(1)",
+   "content_file": "content/009.png",
+   "group": "target",
+   "label": "11-侦察机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 10,
+   "stem": "PaoDao_RED_189(1)",
+   "content_file": "content/010.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 11,
+   "stem": "PaoDao_RED_1936(1)",
+   "content_file": "content/011.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 12,
+   "stem": "PaoDao_RED_1942(1)",
+   "content_file": "content/012.png",
+   "group": "digit",
+   "label": "72",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 13,
+   "stem": "PaoDao_RED_1965(1)",
+   "content_file": "content/013.png",
+   "group": "digit",
+   "label": "74",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 14,
+   "stem": "PaoDao_RED_1992(1)",
+   "content_file": "content/014.png",
+   "group": "target",
+   "label": "09-战斗机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 15,
+   "stem": "PaoDao_RED_1996(1)",
+   "content_file": "content/015.png",
+   "group": "target",
+   "label": "09-战斗机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 16,
+   "stem": "PaoDao_RED_1997(1)",
+   "content_file": "content/016.png",
+   "group": "digit",
+   "label": "58",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 17,
+   "stem": "PaoDao_RED_2014(1)",
+   "content_file": "content/017.png",
+   "group": "digit",
+   "label": "23",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 18,
+   "stem": "PaoDao_RED_2014(2)",
+   "content_file": "content/018.png",
+   "group": "digit",
+   "label": "33",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 19,
+   "stem": "PaoDao_RED_2018(1)",
+   "content_file": "content/019.png",
+   "group": "target",
+   "label": "04-固定翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 20,
+   "stem": "PaoDao_RED_2018(2)",
+   "content_file": "content/020.png",
+   "group": "target",
+   "label": "06-防空炮",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 21,
+   "stem": "PaoDao_RED_202(1)",
+   "content_file": "content/021.png",
+   "group": "target",
+   "label": "04-固定翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 22,
+   "stem": "PaoDao_RED_2021(1)",
+   "content_file": "content/022.png",
+   "group": "target",
+   "label": "12-轰炸机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 23,
+   "stem": "PaoDao_RED_2031(1)",
+   "content_file": "content/023.png",
+   "group": "digit",
+   "label": "77",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 24,
+   "stem": "PaoDao_RED_2041(1)",
+   "content_file": "content/024.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "direct_white_quad_fallback"
+  },
+  {
+   "index": 25,
+   "stem": "PaoDao_RED_2060(1)",
+   "content_file": "content/025.png",
+   "group": "target",
+   "label": "10-运输机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 26,
+   "stem": "PaoDao_RED_2097(1)",
+   "content_file": "content/026.png",
+   "group": "target",
+   "label": "02-火箭兵",
+   "confidence": "uncertain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 27,
+   "stem": "PaoDao_RED_2115(1)",
+   "content_file": "content/027.png",
+   "group": "digit",
+   "label": "11",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 28,
+   "stem": "PaoDao_RED_2119(1)",
+   "content_file": "content/028.png",
+   "group": "target",
+   "label": "08-直升机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 29,
+   "stem": "PaoDao_RED_2142(1)",
+   "content_file": "content/029.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 30,
+   "stem": "PaoDao_RED_2144(1)",
+   "content_file": "content/030.png",
+   "group": "digit",
+   "label": "66",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 31,
+   "stem": "PaoDao_RED_2162(1)",
+   "content_file": "content/031.png",
+   "group": "digit",
+   "label": "88",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 32,
+   "stem": "PaoDao_RED_2189(1)",
+   "content_file": "content/032.png",
+   "group": "target",
+   "label": "03-多旋翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 33,
+   "stem": "PaoDao_RED_2287(1)",
+   "content_file": "content/033.png",
+   "group": "digit",
+   "label": "49",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 34,
+   "stem": "PaoDao_RED_2304(1)",
+   "content_file": "content/034.png",
+   "group": "digit",
+   "label": "84",
+   "confidence": "uncertain",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 36,
+   "stem": "PaoDao_RED_243(1)",
+   "content_file": "content/036.png",
+   "group": "target",
+   "label": "08-直升机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 37,
+   "stem": "PaoDao_RED_255(1)",
+   "content_file": "content/037.png",
+   "group": "digit",
+   "label": "49",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 38,
+   "stem": "PaoDao_RED_262(1)",
+   "content_file": "content/038.png",
+   "group": "digit",
+   "label": "13",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 40,
+   "stem": "PaoDao_RED_291(1)",
+   "content_file": "content/040.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 41,
+   "stem": "PaoDao_RED_307(1)",
+   "content_file": "content/041.png",
+   "group": "digit",
+   "label": "51",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 42,
+   "stem": "PaoDao_RED_348(1)",
+   "content_file": "content/042.png",
+   "group": "digit",
+   "label": "43",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 43,
+   "stem": "PaoDao_RED_363(1)",
+   "content_file": "content/043.png",
+   "group": "target",
+   "label": "06-防空炮",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 44,
+   "stem": "PaoDao_RED_425(1)",
+   "content_file": "content/044.png",
+   "group": "digit",
+   "label": "47",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 45,
+   "stem": "PaoDao_RED_450(1)",
+   "content_file": "content/045.png",
+   "group": "target",
+   "label": "08-直升机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 47,
+   "stem": "PingDi_BLUE_108(1)",
+   "content_file": "content/047.png",
+   "group": "digit",
+   "label": "55",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 49,
+   "stem": "PingDi_BLUE_1125(1)",
+   "content_file": "content/049.png",
+   "group": "target",
+   "label": "10-运输机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 50,
+   "stem": "PingDi_BLUE_1179(1)",
+   "content_file": "content/050.png",
+   "group": "target",
+   "label": "08-直升机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 51,
+   "stem": "PingDi_BLUE_157(1)",
+   "content_file": "content/051.png",
+   "group": "digit",
+   "label": "25",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 52,
+   "stem": "PingDi_BLUE_1639(1)",
+   "content_file": "content/052.png",
+   "group": "target",
+   "label": "04-固定翼",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 54,
+   "stem": "PingDi_BLUE_267(1)",
+   "content_file": "content/054.png",
+   "group": "digit",
+   "label": "78",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 57,
+   "stem": "PingDi_BLUE_32(2)",
+   "content_file": "content/057.png",
+   "group": "digit",
+   "label": "30",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 58,
+   "stem": "PingDi_BLUE_35(1)",
+   "content_file": "content/058.png",
+   "group": "target",
+   "label": "11-侦察机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 59,
+   "stem": "PingDi_BLUE_406(1)",
+   "content_file": "content/059.png",
+   "group": "target",
+   "label": "03-多旋翼",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 60,
+   "stem": "PingDi_BLUE_475(1)",
+   "content_file": "content/060.png",
+   "group": "target",
+   "label": "05-卡车",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 61,
+   "stem": "PingDi_BLUE_550(1)",
+   "content_file": "content/061.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 63,
+   "stem": "PingDi_BLUE_775(1)",
+   "content_file": "content/063.png",
+   "group": null,
+   "label": null,
+   "confidence": "unknown",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 64,
+   "stem": "PingDi_BLUE_79(1)",
+   "content_file": "content/064.png",
+   "group": "target",
+   "label": "12-轰炸机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 65,
+   "stem": "PingDi_BLUE_834(1)",
+   "content_file": "content/065.png",
+   "group": "target",
+   "label": "11-侦察机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 66,
+   "stem": "PingDi_BLUE_890(1)",
+   "content_file": "content/066.png",
+   "group": "target",
+   "label": "08-直升机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 67,
+   "stem": "PingDi_BLUE_97(1)",
+   "content_file": "content/067.png",
+   "group": "target",
+   "label": "09-战斗机",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 68,
+   "stem": "PingDi_BLUE_998(1)",
+   "content_file": "content/068.png",
+   "group": "digit",
+   "label": "68",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 69,
+   "stem": "PingDi_RED_1020(1)",
+   "content_file": "content/069.png",
+   "group": "digit",
+   "label": "52",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 70,
+   "stem": "PingDi_RED_111(1)",
+   "content_file": "content/070.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 72,
+   "stem": "PingDi_RED_1225(1)",
+   "content_file": "content/072.png",
+   "group": "digit",
+   "label": "35",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 73,
+   "stem": "PingDi_RED_1246(1)",
+   "content_file": "content/073.png",
+   "group": "digit",
+   "label": "48",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 74,
+   "stem": "PingDi_RED_1275(1)",
+   "content_file": "content/074.png",
+   "group": "digit",
+   "label": "93",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 75,
+   "stem": "PingDi_RED_1302(1)",
+   "content_file": "content/075.png",
+   "group": "digit",
+   "label": "76",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 76,
+   "stem": "PingDi_RED_141(1)",
+   "content_file": "content/076.png",
+   "group": "digit",
+   "label": "83",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 77,
+   "stem": "PingDi_RED_141(2)",
+   "content_file": "content/077.png",
+   "group": "digit",
+   "label": "77",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 78,
+   "stem": "PingDi_RED_1527(1)",
+   "content_file": "content/078.png",
+   "group": "target",
+   "label": "03-多旋翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 80,
+   "stem": "PingDi_RED_1622(1)",
+   "content_file": "content/080.png",
+   "group": "digit",
+   "label": "32",
+   "confidence": "uncertain",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 81,
+   "stem": "PingDi_RED_1649(1)",
+   "content_file": "content/081.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 82,
+   "stem": "PingDi_RED_1712(1)",
+   "content_file": "content/082.png",
+   "group": "digit",
+   "label": "71",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 83,
+   "stem": "PingDi_RED_1726(1)",
+   "content_file": "content/083.png",
+   "group": "digit",
+   "label": "16",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 84,
+   "stem": "PingDi_RED_1823(1)",
+   "content_file": "content/084.png",
+   "group": "digit",
+   "label": "13",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 86,
+   "stem": "PingDi_RED_2066(1)",
+   "content_file": "content/086.png",
+   "group": "target",
+   "label": "06-防空炮",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 87,
+   "stem": "PingDi_RED_2134(1)",
+   "content_file": "content/087.png",
+   "group": "digit",
+   "label": "52",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 88,
+   "stem": "PingDi_RED_2146(1)",
+   "content_file": "content/088.png",
+   "group": "digit",
+   "label": "09",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 89,
+   "stem": "PingDi_RED_2177(1)",
+   "content_file": "content/089.png",
+   "group": "digit",
+   "label": "14",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 90,
+   "stem": "PingDi_RED_2211(1)",
+   "content_file": "content/090.png",
+   "group": "digit",
+   "label": "35",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 91,
+   "stem": "PingDi_RED_2233(1)",
+   "content_file": "content/091.png",
+   "group": "digit",
+   "label": "56",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 92,
+   "stem": "PingDi_RED_2341(1)",
+   "content_file": "content/092.png",
+   "group": "digit",
+   "label": "92",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 93,
+   "stem": "PingDi_RED_2399(1)",
+   "content_file": "content/093.png",
+   "group": "target",
+   "label": "10-运输机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 94,
+   "stem": "PingDi_RED_27(1)",
+   "content_file": "content/094.png",
+   "group": "target",
+   "label": "04-固定翼",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 95,
+   "stem": "PingDi_RED_270(1)",
+   "content_file": "content/095.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "red",
+   "outer_method": "support_line_fallback"
+  },
+  {
+   "index": 96,
+   "stem": "PingDi_RED_29(1)",
+   "content_file": "content/096.png",
+   "group": "digit",
+   "label": "96",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 97,
+   "stem": "PingDi_RED_29(2)",
+   "content_file": "content/097.png",
+   "group": "target",
+   "label": "02-火箭兵",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 98,
+   "stem": "PingDi_RED_298(1)",
+   "content_file": "content/098.png",
+   "group": null,
+   "label": null,
+   "confidence": "invalid_crop",
+   "color": "blue",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 99,
+   "stem": "PingDi_RED_390(1)",
+   "content_file": "content/099.png",
+   "group": "digit",
+   "label": "14",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 100,
+   "stem": "PingDi_RED_423(1)",
+   "content_file": "content/100.png",
+   "group": "digit",
+   "label": "73",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 101,
+   "stem": "PingDi_RED_452(1)",
+   "content_file": "content/101.png",
+   "group": "digit",
+   "label": "50",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 102,
+   "stem": "PingDi_RED_491(1)",
+   "content_file": "content/102.png",
+   "group": "target",
+   "label": "09-战斗机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 103,
+   "stem": "PingDi_RED_526(1)",
+   "content_file": "content/103.png",
+   "group": "digit",
+   "label": "29",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 104,
+   "stem": "PingDi_RED_548(1)",
+   "content_file": "content/104.png",
+   "group": "digit",
+   "label": "48",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 106,
+   "stem": "PingDi_RED_572(1)",
+   "content_file": "content/106.png",
+   "group": "digit",
+   "label": "63",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 107,
+   "stem": "PingDi_RED_609(1)",
+   "content_file": "content/107.png",
+   "group": "target",
+   "label": "05-卡车",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 108,
+   "stem": "PingDi_RED_76(1)",
+   "content_file": "content/108.png",
+   "group": "target",
+   "label": "01-机枪兵",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 109,
+   "stem": "PingDi_RED_76(2)",
+   "content_file": "content/109.png",
+   "group": "digit",
+   "label": "22",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 110,
+   "stem": "PingDi_RED_875(1)",
+   "content_file": "content/110.png",
+   "group": "digit",
+   "label": "70",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 111,
+   "stem": "PingDi_RED_93(1)",
+   "content_file": "content/111.png",
+   "group": "digit",
+   "label": "55",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 112,
+   "stem": "PingDi_RED_96(1)",
+   "content_file": "content/112.png",
+   "group": "target",
+   "label": "07-坦克",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "color_anchor_local_lsd"
+  },
+  {
+   "index": 200,
+   "stem": "PaoDao_RED_2340(1)",
+   "content_file": "content/200.png",
+   "group": null,
+   "label": null,
+   "confidence": "uncertain",
+   "color": "red",
+   "outer_method": "pentagon_net_fallback"
+  },
+  {
+   "index": 201,
+   "stem": "PingDi_BLUE_29(1)",
+   "content_file": "content/201.png",
+   "group": "digit",
+   "label": "13",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "pentagon_net_fallback"
+  },
+  {
+   "index": 202,
+   "stem": "PingDi_BLUE_32(1)",
+   "content_file": "content/202.png",
+   "group": "digit",
+   "label": "64",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "pentagon_net_fallback"
+  },
+  {
+   "index": 203,
+   "stem": "PingDi_BLUE_67(1)",
+   "content_file": "content/203.png",
+   "group": "target",
+   "label": "04-固定翼",
+   "confidence": "certain",
+   "color": "blue",
+   "outer_method": "pentagon_net_fallback"
+  },
+  {
+   "index": 204,
+   "stem": "PingDi_RED_1545(1)",
+   "content_file": "content/204.png",
+   "group": null,
+   "label": null,
+   "confidence": "uncertain",
+   "color": "red",
+   "outer_method": "pentagon_net_fallback"
+  },
+  {
+   "index": 205,
+   "stem": "PingDi_RED_2010(1)",
+   "content_file": "content/205.png",
+   "group": "target",
+   "label": "09-战斗机",
+   "confidence": "certain",
+   "color": "red",
+   "outer_method": "pentagon_net_fallback"
+  }
+ ]
+}

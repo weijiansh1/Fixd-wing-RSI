@@ -1,0 +1,83 @@
+{
+  "schema_version": "2026.08.03-full-dual-head.2",
+  "source": "C:\\Users\\24307\\Desktop\\CUADC\\自主识别算法\\dataset\\p图合集\\PaoDao_RED_166(1).jpg",
+  "detection": {
+    "box_xyxy": [
+      1211.976806640625,
+      496.91351318359375,
+      1299.2847900390625,
+      582.7872924804688
+    ],
+    "confidence": 0.8375780582427979,
+    "class_id": 1,
+    "class_name": "Red_Target",
+    "selected_index": 0,
+    "candidate_count": 1
+  },
+  "geometry": {
+    "points_xy": [
+      [
+        1218.5537109375,
+        564.057861328125
+      ],
+      [
+        1231.645263671875,
+        542.0101318359375
+      ],
+      [
+        1249.108154296875,
+        524.4119873046875
+      ],
+      [
+        1273.1990966796875,
+        540.4096069335938
+      ],
+      [
+        1251.45947265625,
+        555.1868896484375
+      ]
+    ],
+    "point_order": [
+      "apex",
+      "panel_tr",
+      "panel_br",
+      "panel_bl",
+      "panel_tl"
+    ],
+    "confidence": 0.862697958946228,
+    "point_confidences": [
+      0.8291930556297302,
+      0.9113327264785767,
+      0.9152061939239502,
+      0.8005814552307129,
+      0.8571766018867493
+    ],
+    "inner_confidences": [
+      0.9113327264785767,
+      0.9152061939239502,
+      0.8005814552307129,
+      0.8571766018867493
+    ],
+    "roi_scale": 1.6,
+    "roi_size": 256,
+    "geometry_ok": true
+  },
+  "preprocess": {
+    "otsu_threshold": 143,
+    "cleanup_method": "opened_safe_edge_elongated_v1",
+    "cleanup_edge_margin_ratio": 0.04,
+    "cleanup_elongation_ratio": 5.0,
+    "removed_strip_components": [],
+    "safe_box": [
+      0,
+      0,
+      228,
+      236
+    ],
+    "split": 114,
+    "removed_middle": [
+      4,
+      10
+    ]
+  }
+}

@@ -36,6 +36,8 @@ DIGIT_CLASSIFIER_WEIGHT = 0.7
 DIGIT_ROW_TEMPERATURE = 0.02
 DIGIT_ROW_WEIGHT = 0.5
 DIGIT_KEEP_RATIO = 1.0
+DIGIT_HOLE_MIN_AREA_RATIO = 0.002
+DIGIT_HOLE_WEIGHT = 0.7
 
 TARGET_PATTERN = re.compile(r"^(?P<label>\d{2}-.+)_rot(?P<angle>000|090|180|270)$")
 EVIDENCE_PATTERN = re.compile(r"^\d{3}_.+")
@@ -103,7 +105,7 @@ TARGET_SELECTOR_INDICES = np.array(
     [SELECTOR_INPUT_FEATURE_NAMES.index(name) for name in TARGET_SELECTOR_FEATURE_NAMES]
 )
 
-TEMPLATE_EMBEDDING_VERSION = "dual-head-template-embeddings-v2"
+TEMPLATE_EMBEDDING_VERSION = "dual-head-template-embeddings-v3"
 FULL_MASK_SHAPE = (256, 256)
 DIGIT_MASK_SHAPE = (256, 128)
 DIRECTORY_MASK_FILENAMES = {
@@ -233,6 +235,22 @@ def read_mask(path: Path, template: bool = False) -> np.ndarray:
         _, mask = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
         return mask
     return np.where(image >= 128, 255, 0).astype(np.uint8)
+
+
+def digit_hole_count(mask: np.ndarray) -> int:
+    """Count material enclosed background regions in a canonical digit mask."""
+    binary = np.where(mask > 0, 255, 0).astype(np.uint8)
+    contours, hierarchy = cv2.findContours(
+        binary, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE
+    )
+    if hierarchy is None:
+        return 0
+    minimum_area = DIGIT_HOLE_MIN_AREA_RATIO * mask.size
+    return sum(
+        int(item[3]) >= 0
+        and abs(float(cv2.contourArea(contours[index]))) >= minimum_area
+        for index, item in enumerate(hierarchy[0])
+    )
 
 
 def normalise_input_mask(
@@ -443,6 +461,7 @@ class TemplateEmbeddings:
             "digit_angles",
             "digit_features",
             "digit_rows",
+            "digit_holes",
             "target_labels",
             "target_tilts",
             "target_features",
@@ -462,6 +481,7 @@ class TemplateEmbeddings:
             self.digit_angles = np.asarray(data["digit_angles"], np.float64).copy()
             self.digit_features = np.asarray(data["digit_features"], np.float32).copy()
             self.digit_rows = np.asarray(data["digit_rows"], np.float32).copy()
+            self.digit_holes = np.asarray(data["digit_holes"], np.int16).copy()
             self.target_labels = tuple(str(value) for value in data["target_labels"])
             self.target_tilts = np.asarray(data["target_tilts"], np.float64).copy()
             self.target_features = np.asarray(
@@ -495,6 +515,7 @@ class TemplateEmbeddings:
         expected_shapes = {
             "digit_features": (10, len(DIGIT_ANGLES), hog_dimensions),
             "digit_rows": (10, len(DIGIT_ANGLES), spatial_features.SIZE),
+            "digit_holes": (10, len(DIGIT_ANGLES)),
             "target_features": (48, len(TARGET_TILTS), hog_dimensions),
             "target_shapes": (48, len(TARGET_TILTS), 4),
         }
@@ -524,7 +545,7 @@ class TemplateEmbeddings:
 
 
 class DigitClassifier:
-    """Label-agnostic fusion of trained HOG, template HOG and row projection."""
+    """Label-agnostic digit scores with a template-derived topology refinement."""
 
     def __init__(self, path: Path, embeddings: TemplateEmbeddings) -> None:
         required = ("left_weight", "left_bias", "right_weight", "right_bias")
@@ -538,6 +559,7 @@ class DigitClassifier:
 
         self.template_features = embeddings.digit_features
         self.template_rows = embeddings.digit_rows
+        self.template_holes = embeddings.digit_holes
         feature_count = self.template_features.shape[-1]
         expected_shapes = {
             "left_weight": (10, feature_count),
@@ -553,7 +575,10 @@ class DigitClassifier:
         if invalid:
             raise RuntimeError(f"invalid digit classifier tensor shapes: {invalid}")
 
-    def predict(self, mask: np.ndarray, side: str) -> dict[str, object]:
+    def predict_variants(
+        self, mask: np.ndarray, side: str
+    ) -> tuple[dict[str, object], dict[str, object]]:
+        """Return frozen base scores and their hole-topology refinement."""
         embedded = feature(mask)
         learned = log_softmax(spatial_features.linear(self.weights, side, embedded))
         template_similarities = (self.template_features @ embedded).max(axis=1)
@@ -565,23 +590,54 @@ class DigitClassifier:
         projection = row_profile(mask)
         row_similarities = (self.template_rows @ projection).max(axis=1)
         row_scores = log_softmax(row_similarities / DIGIT_ROW_TEMPERATURE)
-        combined = (
+        base_scores = (
             1.0 - DIGIT_ROW_WEIGHT
         ) * spatial_hog + DIGIT_ROW_WEIGHT * row_scores
-        values = softmax(combined)
-        probabilities = {str(index): float(value) for index, value in enumerate(values)}
-        winner = str(int(np.argmax(values)))
-        return {
-            "prediction": winner,
-            "probability": float(values[int(winner)]),
-            "component_predictions": {
-                "trained_hog": str(int(np.argmax(learned))),
-                "template_hog": str(int(np.argmax(template_hog))),
-                "row_profile": str(int(np.argmax(row_scores))),
-            },
-            "probabilities": probabilities,
-            "top5": top_entries(probabilities),
+        query_holes = digit_hole_count(mask)
+        hole_distances = np.min(
+            np.abs(self.template_holes - query_holes), axis=1
+        ).astype(np.float64)
+        component_predictions = {
+            "trained_hog": str(int(np.argmax(learned))),
+            "template_hog": str(int(np.argmax(template_hog))),
+            "row_profile": str(int(np.argmax(row_scores))),
         }
+
+        def result(scores: np.ndarray, *, topology_applied: bool) -> dict[str, object]:
+            values = softmax(scores)
+            probabilities = {
+                str(index): float(value) for index, value in enumerate(values)
+            }
+            winner_index = int(np.argmax(values))
+            winner = str(winner_index)
+            return {
+                "prediction": winner,
+                "probability": float(values[winner_index]),
+                "component_predictions": component_predictions,
+                "topology": {
+                    "applied": topology_applied,
+                    "query_hole_count": query_holes,
+                    "candidate_hole_distances": {
+                        str(index): float(value)
+                        for index, value in enumerate(hole_distances)
+                    },
+                    "weight": DIGIT_HOLE_WEIGHT,
+                    "minimum_area_ratio": DIGIT_HOLE_MIN_AREA_RATIO,
+                },
+                "probabilities": probabilities,
+                "top5": top_entries(probabilities),
+            }
+
+        refined_scores = base_scores - DIGIT_HOLE_WEIGHT * hole_distances
+        return (
+            result(base_scores, topology_applied=False),
+            result(refined_scores, topology_applied=True),
+        )
+
+    def predict(self, mask: np.ndarray, side: str) -> dict[str, object]:
+        """Return the topology-refined digit prediction."""
+        _, refined = self.predict_variants(mask, side)
+        return refined
 
 
 class TargetMatcher:

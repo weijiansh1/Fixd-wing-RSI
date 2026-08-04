@@ -1,0 +1,80 @@
+{
+  "schema_version": "2026.08.03-full-dual-head.2",
+  "source": "C:\\Users\\24307\\Desktop\\CUADC\\自主识别算法\\GeoDual-Match：基于几何校正的双分支空间特征匹配算法(full_dual_head_pipeline)\\Image\\01.jpg",
+  "detection": {
+    "box_xyxy": [
+      1138.703369140625,
+      647.3548583984375,
+      1227.736572265625,
+      768.1242065429688
+    ],
+    "confidence": 0.8900197744369507,
+    "class_id": 1,
+    "class_name": "Red_Target",
+    "selected_index": 0,
+    "candidate_count": 1
+  },
+  "geometry": {
+    "points_xy": [
+      [
+        1213.290283203125,
+        746.9436645507812
+      ],
+      [
+        1174.9132080078125,
+        716.9120483398438
+      ],
+      [
+        1156.683837890625,
+        686.8134765625
+      ],
+      [
+        1189.2557373046875,
+        677.505615234375
+      ],
+      [
+        1204.3343505859375,
+        704.8184204101562
+      ]
+    ],
+    "point_order": [
+      "apex",
+      "panel_tr",
+      "panel_br",
+      "panel_bl",
+      "panel_tl"
+    ],
+    "confidence": 0.8967196345329285,
+    "point_confidences": [
+      0.8913960456848145,
+      0.881046712398529,
+      0.8568167686462402,
+      0.9363431334495544,
+      0.9179953932762146
+    ],
+    "inner_confidences": [
+      0.881046712398529,
+      0.8568167686462402,
+      0.9363431334495544,
+      0.9179953932762146
+    ],
+    "roi_scale": 1.6,
+    "roi_size": 256,
+    "geometry_ok": true
+  },
+  "preprocess": {
+    "otsu_threshold": 141,
+    "cleanup_method": "opened_safe_edge_elongated_v1",
+    "cleanup_edge_margin_ratio": 0.04,
+    "cleanup_elongation_ratio": 5.0,
+    "removed_strip_components": [],
+    "safe_box": [
+      34,
+      0,
+      256,
+      228
+    ],
+    "split": 149,
+    "removed_middle": []
+  }
+}

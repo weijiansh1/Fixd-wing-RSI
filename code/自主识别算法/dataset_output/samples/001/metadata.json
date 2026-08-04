@@ -1,0 +1,82 @@
+{
+  "schema_version": "2026.08.03-full-dual-head.2",
+  "source": "C:\\Users\\24307\\Desktop\\CUADC\\自主识别算法\\dataset\\001.jpg",
+  "detection": {
+    "box_xyxy": [
+      1254.5845947265625,
+      576.2086791992188,
+      1346.781005859375,
+      721.98681640625
+    ],
+    "confidence": 0.8823516368865967,
+    "class_id": 0,
+    "class_name": "Blue_Target",
+    "selected_index": 0,
+    "candidate_count": 1
+  },
+  "geometry": {
+    "points_xy": [
+      [
+        1307.9974365234375,
+        583.540771484375
+      ],
+      [
+        1322.3758544921875,
+        652.2924194335938
+      ],
+      [
+        1318.59814453125,
+        693.0029296875
+      ],
+      [
+        1268.01611328125,
+        689.1843872070312
+      ],
+      [
+        1274.9381103515625,
+        645.4550170898438
+      ]
+    ],
+    "point_order": [
+      "apex",
+      "panel_tr",
+      "panel_br",
+      "panel_bl",
+      "panel_tl"
+    ],
+    "confidence": 0.9094627499580383,
+    "point_confidences": [
+      0.9243358969688416,
+      0.8796725869178772,
+      0.914089024066925,
+      0.9094729423522949,
+      0.9197431206703186
+    ],
+    "inner_confidences": [
+      0.8796725869178772,
+      0.914089024066925,
+      0.9094729423522949,
+      0.9197431206703186
+    ],
+    "roi_scale": 1.6,
+    "roi_size": 256,
+    "geometry_ok": true
+  },
+  "preprocess": {
+    "otsu_threshold": 179,
+    "cleanup_method": "opened_safe_edge_elongated_v1",
+    "cleanup_edge_margin_ratio": 0.04,
+    "cleanup_elongation_ratio": 5.0,
+    "removed_strip_components": [],
+    "safe_box": [
+      21,
+      25,
+      226,
+      234
+    ],
+    "split": 130,
+    "removed_middle": [
+      3
+    ]
+  }
+}
